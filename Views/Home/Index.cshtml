@@ -1,0 +1,53 @@
+@{ ViewData["Title"] = "الرئيسية"; }
+
+@{
+    var name = Context.Session.GetString("UserName");
+}
+
+<div class="page-title">مرحباً، <span>@name</span> 👋</div>
+
+<div class="grid-2" style="margin-bottom:1.5rem">
+
+    <!-- Feature card: Encryption -->
+    <div class="card" style="cursor:pointer" onclick="location.href='/Encryption/Index'">
+        <div style="font-size:2.5rem;margin-bottom:.8rem">🔐</div>
+        <div style="font-size:1.1rem;font-weight:700;margin-bottom:.4rem;color:var(--accent)">
+            تشفير النصوص
+        </div>
+        <p class="text-muted">تشفير وفك تشفير نصوصك باستخدام خوارزمية AES-256 الآمنة.</p>
+        <a href="/Encryption/Index" class="btn btn-secondary btn-sm" style="margin-top:1rem">
+            فتح →
+        </a>
+    </div>
+
+    <!-- Feature card: Change Password -->
+    <div class="card" style="cursor:pointer" onclick="location.href='/Auth/ChangePassword'">
+        <div style="font-size:2.5rem;margin-bottom:.8rem">🔑</div>
+        <div style="font-size:1.1rem;font-weight:700;margin-bottom:.4rem;color:var(--accent)">
+            تغيير كلمة المرور
+        </div>
+        <p class="text-muted">قم بتحديث كلمة مرورك للحفاظ على أمان حسابك.</p>
+        <a href="/Auth/ChangePassword" class="btn btn-secondary btn-sm" style="margin-top:1rem">
+            فتح →
+        </a>
+    </div>
+</div>
+
+<!-- Info about security features -->
+<div class="card">
+    <div style="font-weight:700;margin-bottom:1rem;color:var(--text)">🛡️ مميزات الأمان المُطبَّقة</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem">
+        <div style="padding:.6rem .9rem;background:var(--surface);border-radius:8px;font-size:.85rem">
+            <span style="color:var(--success)">✓</span> تسجيل المستخدمين مع تشفير كلمة المرور MD5
+        </div>
+        <div style="padding:.6rem .9rem;background:var(--surface);border-radius:8px;font-size:.85rem">
+            <span style="color:var(--success)">✓</span> قفل الحساب بعد 3 محاولات فاشلة
+        </div>
+        <div style="padding:.6rem .9rem;background:var(--surface);border-radius:8px;font-size:.85rem">
+            <span style="color:var(--success)">✓</span> إعادة تعيين كلمة المرور مع CAPTCHA
+        </div>
+        <div style="padding:.6rem .9rem;background:var(--surface);border-radius:8px;font-size:.85rem">
+            <span style="color:var(--success)">✓</span> تشفير النصوص AES-256 مع تخزين المفتاح
+        </div>
+    </div>
+</div>

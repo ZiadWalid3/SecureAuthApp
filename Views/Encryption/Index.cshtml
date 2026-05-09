@@ -1,0 +1,79 @@
+@model EncryptionListViewModel
+@{ ViewData["Title"] = "التشفير"; }
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+    <div class="page-title" style="margin-bottom:0">🔐 <span>نصوص</span> مشفرة</div>
+    <a href="/Encryption/Encrypt" class="btn btn-primary">+ تشفير نص جديد</a>
+</div>
+
+@if (!Model.Items.Any())
+{
+    <div class="card" style="text-align:center;padding:3rem">
+        <div style="font-size:3rem;margin-bottom:1rem">🗄️</div>
+        <p class="text-muted">لا يوجد نصوص مشفرة حتى الآن.</p>
+        <a href="/Encryption/Encrypt" class="btn btn-primary" style="margin-top:1rem;display:inline-flex">
+            شفّر نصك الأول →
+        </a>
+    </div>
+}
+else
+{
+    <div class="card" style="padding:0;overflow:hidden">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>العنوان</th>
+                    <th>النص المشفر (مقتطف)</th>
+                    <th>التاريخ</th>
+                    <th>إجراءات</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td class="mono">@item.Id</td>
+                        <td style="font-weight:600">@item.OriginalLabel</td>
+                        <td class="mono">
+                            @(item.CipherText.Length > 30
+                                ? item.CipherText[..30] + "…"
+                                : item.CipherText)
+                        </td>
+                        <td class="text-muted" style="font-size:.8rem">
+                            @item.CreatedAt.ToString("yyyy/MM/dd HH:mm")
+                        </td>
+                        <td>
+                            <div class="flex gap-2">
+                                <a href="/Encryption/Index?decryptId=@item.Id"
+                                   class="btn btn-success btn-sm">فك التشفير</a>
+                                <form asp-controller="Encryption" asp-action="Delete" method="post"
+                                      onsubmit="return confirm('هل أنت متأكد من الحذف؟')">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <button type="submit" class="btn btn-danger btn-sm">حذف</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+
+                    @if (Model.DecryptedId == item.Id)
+                    {
+                        <tr>
+                            <td colspan="5">
+                                <div style="background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.2);border-radius:8px;padding:1rem;margin:.3rem 0">
+                                    <div style="font-size:.78rem;color:var(--success);margin-bottom:.4rem;font-weight:700">
+                                        ✅ النص بعد فك التشفير:
+                                    </div>
+                                    <div style="font-family:var(--mono);color:var(--text);word-break:break-all">
+                                        @Model.DecryptedText
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+}

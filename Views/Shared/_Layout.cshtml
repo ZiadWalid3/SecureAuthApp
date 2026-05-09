@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — SecureAuth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg:       #0a0e1a;
+            --surface:  #111827;
+            --card:     #1a2235;
+            --border:   #1e2d45;
+            --accent:   #00d4ff;
+            --accent2:  #7c3aed;
+            --success:  #10b981;
+            --danger:   #ef4444;
+            --warning:  #f59e0b;
+            --text:     #e2e8f0;
+            --muted:    #64748b;
+            --mono:     'JetBrains Mono', monospace;
+            --sans:     'IBM Plex Sans Arabic', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            min-height: 100vh;
+            background-image:
+                radial-gradient(ellipse 80% 60% at 50% -20%, rgba(0,212,255,.08) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(124,58,237,.06) 0%, transparent 50%);
+        }
+
+        /* ── Navbar ── */
+        nav {
+            background: rgba(17,24,39,.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: .9rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-brand {
+            font-family: var(--mono);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+        .nav-brand::before {
+            content: '🔐';
+            font-size: 1.2rem;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+        .nav-links a, .nav-links button {
+            padding: .4rem .9rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: .85rem;
+            font-weight: 500;
+            transition: all .2s;
+            border: none;
+            cursor: pointer;
+            font-family: var(--sans);
+            color: var(--muted);
+            background: transparent;
+        }
+        .nav-links a:hover { color: var(--text); background: var(--card); }
+        .nav-links .nav-active { color: var(--accent); }
+        .nav-links .btn-danger-sm {
+            color: var(--danger);
+            border: 1px solid rgba(239,68,68,.3);
+        }
+        .nav-links .btn-danger-sm:hover { background: rgba(239,68,68,.1); }
+        .nav-user {
+            font-size: .8rem;
+            color: var(--muted);
+            padding: .4rem .8rem;
+            background: var(--card);
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        /* ── Main ── */
+        main { padding: 2.5rem 1rem; max-width: 1100px; margin: 0 auto; }
+
+        /* ── Cards ── */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            opacity: .5;
+        }
+
+        /* ── Form elements ── */
+        .form-group { margin-bottom: 1.2rem; }
+        label { display: block; margin-bottom: .4rem; font-size: .85rem; color: var(--muted); font-weight: 500; }
+        input[type=text], input[type=email], input[type=password], textarea {
+            width: 100%;
+            padding: .7rem 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: var(--sans);
+            font-size: .95rem;
+            transition: border-color .2s, box-shadow .2s;
+            outline: none;
+        }
+        input:focus, textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0,212,255,.1);
+        }
+        textarea { min-height: 100px; resize: vertical; }
+
+        /* ── Buttons ── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            padding: .65rem 1.4rem;
+            border-radius: 8px;
+            font-size: .9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            transition: all .2s;
+            font-family: var(--sans);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #0099cc, var(--accent));
+            color: #000;
+        }
+        .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+        .btn-danger {
+            background: rgba(239,68,68,.15);
+            color: var(--danger);
+            border: 1px solid rgba(239,68,68,.3);
+        }
+        .btn-danger:hover { background: rgba(239,68,68,.25); }
+        .btn-success {
+            background: rgba(16,185,129,.15);
+            color: var(--success);
+            border: 1px solid rgba(16,185,129,.3);
+        }
+        .btn-sm { padding: .35rem .8rem; font-size: .8rem; }
+
+        /* ── Alerts ── */
+        .alert {
+            padding: .8rem 1.1rem;
+            border-radius: 8px;
+            margin-bottom: 1.2rem;
+            font-size: .9rem;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+        .alert-success { background: rgba(16,185,129,.12); color: var(--success); border: 1px solid rgba(16,185,129,.25); }
+        .alert-danger  { background: rgba(239,68,68,.12);  color: var(--danger);  border: 1px solid rgba(239,68,68,.25); }
+
+        /* ── Validation ── */
+        .field-validation-error { color: var(--danger); font-size: .8rem; margin-top: .25rem; display: block; }
+        .validation-summary-errors ul { list-style: none; }
+        .validation-summary-errors li { color: var(--danger); font-size: .88rem; padding: .2rem 0; }
+        .input-validation-error { border-color: var(--danger) !important; }
+
+        /* ── Page title ── */
+        .page-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+        }
+        .page-title span { color: var(--accent); }
+
+        /* ── Table ── */
+        table { width: 100%; border-collapse: collapse; }
+        th {
+            text-align: right;
+            padding: .7rem 1rem;
+            font-size: .78rem;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            color: var(--muted);
+            border-bottom: 1px solid var(--border);
+        }
+        td {
+            padding: .8rem 1rem;
+            font-size: .88rem;
+            border-bottom: 1px solid rgba(30,45,69,.5);
+            vertical-align: middle;
+        }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: rgba(0,212,255,.02); }
+        .mono { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+
+        /* ── CAPTCHA box ── */
+        .captcha-box {
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+            padding: .8rem 1.4rem;
+            font-family: var(--mono);
+            font-size: 1.6rem;
+            letter-spacing: .5em;
+            color: var(--accent);
+            text-align: center;
+            user-select: none;
+            margin-bottom: .8rem;
+        }
+
+        /* ── Auth centered layout ── */
+        .auth-wrap {
+            min-height: calc(100vh - 60px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 420px;
+        }
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+        .auth-logo h1 {
+            font-family: var(--mono);
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: .3rem;
+        }
+        .auth-logo p { color: var(--muted); font-size: .88rem; }
+        .auth-footer { text-align: center; margin-top: 1.2rem; font-size: .85rem; color: var(--muted); }
+        .auth-footer a { color: var(--accent); text-decoration: none; }
+        .auth-footer a:hover { text-decoration: underline; }
+
+        /* grid helpers */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .flex { display: flex; }
+        .gap-2 { gap: .5rem; }
+        .mt-1 { margin-top: .5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .text-muted { color: var(--muted); font-size: .85rem; }
+        .badge {
+            display: inline-block;
+            padding: .2rem .6rem;
+            border-radius: 20px;
+            font-size: .75rem;
+            font-weight: 600;
+        }
+        .badge-blue { background: rgba(0,212,255,.15); color: var(--accent); }
+        .badge-purple { background: rgba(124,58,237,.15); color: #a78bfa; }
+    </style>
+</head>
+<body>
+    @{
+        var userName = Context.Session.GetString("UserName");
+        bool isLoggedIn = !string.IsNullOrEmpty(userName);
+    }
+
+    <nav>
+        <a href="/" class="nav-brand">SecureAuth</a>
+
+        @if (isLoggedIn)
+        {
+            <div class="nav-links">
+                <span class="nav-user">👤 @userName</span>
+                <a href="/Home/Index">الرئيسية</a>
+                <a href="/Encryption/Index">التشفير</a>
+                <a href="/Auth/ChangePassword">تغيير كلمة المرور</a>
+                <form asp-controller="Auth" asp-action="Logout" method="post" style="display:inline">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn-danger-sm">تسجيل الخروج</button>
+                </form>
+            </div>
+        }
+        else
+        {
+            <div class="nav-links">
+                <a href="/Auth/Login">تسجيل الدخول</a>
+                <a href="/Auth/Register">إنشاء حساب</a>
+            </div>
+        }
+    </nav>
+
+    <main>
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">✅ @TempData["Success"]</div>
+        }
+
+        @RenderBody()
+    </main>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

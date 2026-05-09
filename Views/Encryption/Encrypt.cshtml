@@ -1,0 +1,36 @@
+@model EncryptViewModel
+@{ ViewData["Title"] = "تشفير نص جديد"; }
+
+<div style="max-width:560px;margin:2rem auto">
+    <div class="page-title">🔒 <span>تشفير</span> نص جديد</div>
+
+    <div class="card">
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors alert alert-danger"></div>
+
+        <form asp-action="Encrypt" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                <label asp-for="Label">العنوان / الوصف</label>
+                <input asp-for="Label" type="text" placeholder="مثال: كلمة سر قاعدة البيانات" />
+                <span asp-validation-for="Label" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="PlainText">النص المراد تشفيره</label>
+                <textarea asp-for="PlainText" placeholder="اكتب النص هنا..."></textarea>
+                <span asp-validation-for="PlainText" class="field-validation-error"></span>
+            </div>
+
+            <div style="background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.15);border-radius:8px;padding:.8rem;margin-bottom:1.2rem;font-size:.82rem;color:var(--muted)">
+                ℹ️ سيتم تشفير النص باستخدام خوارزمية <strong style="color:var(--accent)">AES-256</strong>،
+                وسيتم حفظ المفتاح المشفر في قاعدة البيانات لاستعادة النص لاحقاً.
+            </div>
+
+            <div class="flex gap-2">
+                <button type="submit" class="btn btn-primary">🔐 تشفير وحفظ</button>
+                <a href="/Encryption/Index" class="btn btn-secondary">إلغاء</a>
+            </div>
+        </form>
+    </div>
+</div>

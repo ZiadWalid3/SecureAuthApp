@@ -1,0 +1,51 @@
+@model RegisterViewModel
+@{ ViewData["Title"] = "إنشاء حساب"; }
+
+<div class="auth-wrap">
+    <div class="auth-card" style="max-width:480px">
+        <div class="auth-logo">
+            <h1>🔐 SecureAuth</h1>
+            <p>إنشاء حساب جديد</p>
+        </div>
+
+        <div class="card">
+            <div asp-validation-summary="ModelOnly" class="validation-summary-errors alert alert-danger"></div>
+
+            <form asp-action="Register" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="form-group">
+                    <label asp-for="Name">الاسم الكامل</label>
+                    <input asp-for="Name" type="text" placeholder="محمد أحمد" />
+                    <span asp-validation-for="Name" class="field-validation-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Email">البريد الإلكتروني</label>
+                    <input asp-for="Email" type="email" placeholder="example@email.com" />
+                    <span asp-validation-for="Email" class="field-validation-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Password">كلمة المرور</label>
+                    <input asp-for="Password" type="password" placeholder="6 أحرف على الأقل" />
+                    <span asp-validation-for="Password" class="field-validation-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ConfirmPassword">تأكيد كلمة المرور</label>
+                    <input asp-for="ConfirmPassword" type="password" placeholder="••••••••" />
+                    <span asp-validation-for="ConfirmPassword" class="field-validation-error"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:.5rem">
+                    إنشاء الحساب
+                </button>
+            </form>
+        </div>
+
+        <div class="auth-footer">
+            لديك حساب؟ <a href="/Auth/Login">تسجيل الدخول</a>
+        </div>
+    </div>
+</div>
